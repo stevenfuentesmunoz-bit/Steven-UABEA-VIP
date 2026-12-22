@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEVEN UABEA VIP</title>
+<style>
+:root{--bg:#120d1f;--panel:#1c1530;--panel2:#271d44;--line:#4a3a7a;--text:#eee9ff;--muted:#a79bd0;--accent:#ff3df0;--accent2:#27e6ff;--gold:#ffd23f;--ink:#1a0420;--bad:#ff6b81;
+--mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;--sans:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+html{background:#0a0506}
+body{background:transparent;color:var(--text);font:14px/1.4 var(--sans);display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+button,select{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer}
+select{padding:6px 8px}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+button.primary{background:linear-gradient(135deg,var(--accent),#8a5cff 55%,var(--accent2));color:#fff;border-color:transparent;font-weight:700;text-shadow:0 1px 2px #0006}
+button:not(.primary):not(:disabled){box-shadow:inset 0 0 0 1px #ff3df022}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:linear-gradient(120deg,#2a0f4d,#12183a 55%,#0b3350);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--accent),var(--gold),var(--accent2)) 1}
+header h1{width:100%;font-size:22px;letter-spacing:.14em;margin:0 0 4px;font-weight:800;text-align:center;background:linear-gradient(90deg,var(--accent2),var(--accent),var(--gold),var(--accent2));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;}
+header h1 b{padding:1px 8px;border-radius:6px;background:linear-gradient(135deg,var(--gold),#ff8a00);-webkit-text-fill-color:#2b1500;letter-spacing:.1em}
+header h1 .crown{-webkit-text-fill-color:var(--gold)}
+@keyframes shine{to{background-position:200% center}}
+@media(prefers-reduced-motion:reduce){header h1{animation:none}}
+.sp{flex:1}
+#q{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 10px;min-width:150px}
+#info{padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--line);color:var(--muted);font-size:13px;display:none}
+#info b{color:var(--accent2);font-weight:600;margin-right:4px}#info span{margin-right:18px}
+main{flex:1;display:grid;grid-template-columns:minmax(340px,48%) 1fr;min-height:0}
+section{min-height:0;display:flex;flex-direction:column}
+#list{border-right:1px solid var(--line)}
+.bar{display:flex;gap:8px;padding:6px 10px;background:var(--panel);border-bottom:1px solid var(--line);align-items:center;color:var(--muted);font-size:13px}
+.scroll{flex:1;overflow:auto}
+table{width:100%;border-collapse:collapse}
+th{position:sticky;top:0;background:var(--panel);text-align:left;font-weight:500;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+td{padding:5px 10px;border-bottom:1px solid #2c3139;white-space:nowrap;max-width:230px;overflow:hidden;text-overflow:ellipsis}
+tr.row{cursor:pointer}tr.row:hover{background:#2a2050}tr.row.sel{background:#3a1b5e;box-shadow:inset 3px 0 var(--accent)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:2px;padding:6px 8px 0;background:var(--panel);border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:6px 12px;color:var(--muted)}
+.tabs button.on{color:var(--gold);border-bottom-color:var(--gold)}
+#meta{padding:8px 12px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+#meta .nm{color:var(--text);font-family:var(--mono);word-break:break-all}
+#view{flex:1;overflow:auto;padding:10px 12px}
+pre{margin:0;font:12.5px/1.55 var(--mono);white-space:pre-wrap;word-break:break-all}
+canvas{max-width:100%;height:auto;background:repeating-conic-gradient(#2b3038 0 25%,#232830 0 50%) 0 0/16px 16px;border:1px solid var(--line)}
+.empty{color:var(--muted);padding:32px 16px;text-align:center;max-width:46ch;margin:0 auto}
+#drop{position:fixed;inset:0;background:rgba(40,10,60,.92);border:3px dashed var(--accent);display:none;align-items:center;justify-content:center;font-size:20px;z-index:9}
+footer{padding:5px 12px;background:var(--panel);border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+footer.err{color:var(--bad)}footer.ok{color:var(--accent2)}
+@media(max-width:760px) and (orientation:portrait){#list{border-right:0;border-bottom:1px solid var(--line)}}
+#gifbg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:#0a0506 url(data:image/jpeg;base64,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) center/cover no-repeat}
+#gifbg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,5,25,.25),rgba(10,5,25,.5))}
+#view,#list .scroll{background:rgba(12,6,22,.6)}
+#info,.bar,.tabs,footer{background:rgba(24,12,40,.82)}
+
+/* ---- Diseño horizontal compacto ---- */
+html,body{height:100dvh}
+header{flex-wrap:nowrap;gap:10px;padding:6px 12px calc(6px + 0px);padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+header h1{width:auto;flex:none;margin:0 6px 0 0;font-size:18px;white-space:nowrap}
+header button{white-space:nowrap;padding:6px 14px}
+#info{display:none;white-space:nowrap;overflow-x:auto;padding:4px 12px;font-size:12.5px;scrollbar-width:none}
+#info::-webkit-scrollbar{display:none}
+main{grid-template-columns:minmax(300px,42%) 1fr;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.bar{padding:5px 8px;gap:6px;flex-wrap:nowrap}
+#q{flex:1;min-width:0}
+th,td{padding:4px 8px;font-size:13px}
+td{max-width:200px}
+.tabs{padding:4px 8px 0}.tabs button{padding:4px 12px}
+#meta{padding:5px 10px;font-size:12.5px}
+#view{padding:8px 10px}
+pre{font-size:12px;line-height:1.5}
+footer{padding:3px 12px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px) and (orientation:portrait){
+  header{flex-wrap:wrap}header h1{width:100%;text-align:center;margin:0 0 2px}
+  main{grid-template-columns:1fr;grid-template-rows:42% 1fr}
+}
+@media(orientation:landscape) and (max-height:520px){
+  header{padding-top:4px;padding-bottom:4px}header h1{font-size:15px;letter-spacing:.1em}
+  header button{padding:4px 10px;font-size:13px}
+  main{grid-template-columns:minmax(280px,40%) 1fr}
+}
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
+*{-webkit-tap-highlight-color:transparent}
+button,.tabs button{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+input,select,textarea{font-size:16px}
+</style>
+</head>
+<body>
+<div id="gifbg"></div>
+<header>
+  <h1><span class="crown">♛</span> STEVEN UABEA <b>VIP</b></h1>
+  <button class="primary" id="open">Abrir archivo</button>
+  <input id="impf" type="file" multiple accept="*/*" style="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none" tabindex="-1">
+  <button id="exMod" class="primary" disabled>Guardar bundle modificado</button>
+  <label style="color:var(--muted);font-size:13px"></label>
+  <span class="sp"></span>
+  <input id="file" type="file" accept="*/*" style="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none" tabindex="-1">
+</header>
+<div id="info"></div>
+<main>
+  <section id="list">
+    <div class="bar">
+      <input id="q" type="search" placeholder="Filtrar por nombre" aria-label="Filtrar por nombre" disabled>
+      <select id="tf" aria-label="Filtrar por tipo" disabled><option value="">Todos los tipos</option></select>
+      <span class="sp"></span><span id="cnt"></span>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th data-s="name">Nombre</th><th data-s="cls">Tipo</th><th data-s="pid" style="text-align:right">Path ID</th><th data-s="size" style="text-align:right">Tamaño</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="emptyList"></div>
+    </div>
+  </section>
+  <section>
+    <div class="tabs"><button class="on" data-t="js">Datos</button></div>
+    <div id="meta">Selecciona un asset de la lista.</div>
+    <div id="view"></div>
+  </section>
+</main>
+<div id="drop">Suelta el archivo para abrirlo</div>
+<footer id="status">Listo.</footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let importTarget=null,files=[],assets=[],cur=null,tab="js",sortK="",sortD=1,bmeta=null,fname="",modified=false,resized=false;
+
+/* ---------- Descompresión ---------- */
+function lz4(src,outSize,map){
+  const out=new Uint8Array(outSize);let i=0,o=0;
+  while(i<src.length){
+    const tk=src[i++];let l=tk>>4;
+    if(l===15){let b;do{b=src[i++];l+=b}while(b===255)}
+    if(map)for(let k=0;k<l;k++)map[o+k]=i+k;
+    out.set(src.subarray(i,i+l),o);i+=l;o+=l;
+    if(i>=src.length)break;
+    const off=src[i]|(src[i+1]<<8);i+=2;let m=tk&15;
+    if(m===15){let b;do{b=src[i++];m+=b}while(b===255)}
+    m+=4;for(let k=0;k<m;k++,o++)out[o]=out[o-off];
+  }
+  return out;
+}
+function lzma(src,outSize){
+  const d=src[0],lc=d%9,lp=((d/9)|0)%5,pb=(((d/9)|0)/5)|0,out=new Uint8Array(outSize);
+  let pos=6,range=0xFFFFFFFF,code=0;
+  for(let i=0;i<4;i++)code=((code*256)+src[pos++])>>>0;
+  const P=n=>new Uint16Array(n).fill(1024);
+  const isMatch=P(192),isRep=P(12),g0=P(12),g1=P(12),g2=P(12),rep0L=P(192),posSlot=P(256),posSp=P(256),align=P(16),lit=P(0x300<<(lc+lp));
+  const mkLen=()=>({c:P(2),low:P(128),mid:P(128),high:P(256)}),LM=mkLen(),LR=mkLen();
+  const norm=()=>{if(range<0x1000000){range=(range*256)>>>0;code=((code*256)+src[pos++])>>>0}};
+  function bit(p,i){const b=(range>>>11)*p[i];let r;
+    if(code<b){range=b;p[i]+=(2048-p[i])>>5;r=0}else{range-=b;code-=b;p[i]-=p[i]>>5;r=1}
+    norm();return r}
+  const tree=(p,base,n)=>{let m=1;for(let i=0;i<n;i++)m=(m<<1)|bit(p,base+m);return m-(1<<n)};
+  const rtree=(p,base,n)=>{let m=1,s=0;for(let i=0;i<n;i++){const b=bit(p,base+m);m=(m<<1)|b;s|=b<<i}return s};
+  const direct=n=>{let r=0;for(let i=0;i<n;i++){range=range>>>1;let b=0;if(code>=range){code-=range;b=1}norm();r=r*2+b}return r};
+  const len=(L,ps)=>!bit(L.c,0)?tree(L.low,ps<<3,3):!bit(L.c,1)?8+tree(L.mid,ps<<3,3):16+tree(L.high,0,8);
+  let st=0,r0=0,r1=0,r2=0,r3=0,o=0;
+  while(o<outSize){
+    const ps=o&((1<<pb)-1);
+    if(!bit(isMatch,(st<<4)+ps)){
+      const prev=o?out[o-1]:0,base=0x300*(((o&((1<<lp)-1))<<lc)+(prev>>(8-lc)));let sym=1;
+      if(st>=7){let mb=out[o-r0-1];do{const mbit=(mb>>7)&1;mb<<=1;const b=bit(lit,base+((1+mbit)<<8)+sym);sym=(sym<<1)|b;if(mbit!==b)break}while(sym<0x100)}
+      while(sym<0x100)sym=(sym<<1)|bit(lit,base+sym);
+      out[o++]=sym&255;st=st<4?0:st<10?st-3:st-6;
+    }else{
+      let l;
+      if(bit(isRep,st)){
+        if(!bit(g0,st)){if(!bit(rep0L,(st<<4)+ps)){st=st<7?9:11;out[o]=out[o-r0-1];o++;continue}}
+        else{let x;if(!bit(g1,st))x=r1;else{if(!bit(g2,st))x=r2;else{x=r3;r3=r2}r2=r1}r1=r0;r0=x}
+        l=len(LR,ps);st=st<7?8:11;
+      }else{
+        r3=r2;r2=r1;r1=r0;l=len(LM,ps);st=st<7?7:10;
+        const slot=tree(posSlot,(l<4?l:3)<<6,6);
+        if(slot<4)r0=slot;
+        else{const nd=(slot>>1)-1;r0=(2+(slot&1))*Math.pow(2,nd);
+          if(slot<14)r0+=rtree(posSp,r0-slot,nd);else{r0+=direct(nd-4)*16;r0+=rtree(align,0,4)}
+          if(r0===0xFFFFFFFF)break}
+      }
+      l+=2;for(let k=0;k<l&&o<outSize;k++,o++)out[o]=out[o-r0-1];
+    }
+  }
+  return out;
+}
+function decomp(b,t,n){if(t===0)return b;if(t===1)return lzma(b,n);if(t===2||t===3)return lz4(b,n);throw new Error("Compresión no soportada ("+t+")")}
+
+/* ---------- UnityFS ---------- */
+function parseBundle(u8){
+  const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength),td=new TextDecoder();let p=0;
+  const cstr=()=>{const s=p;while(u8[p])p++;const t=td.decode(u8.subarray(s,p));p++;return t};
+  if(cstr()!=="UnityFS")return null;
+  const ver=dv.getUint32(p);p+=4;const uv=cstr(),gen=cstr();const tot=Number(dv.getBigInt64(p));p+=8;
+  const cs=dv.getUint32(p),us=dv.getUint32(p+4),fl=dv.getUint32(p+8);p+=12;
+  if(ver>=7)p=(p+15)&~15;
+  let bi;
+  if(fl&0x80){const fin=tot>0&&tot<=u8.length?tot:u8.length;bi=u8.subarray(fin-cs,fin)}else{bi=u8.subarray(p,p+cs);p+=cs;if(fl&0x200)p=(p+15)&~15}
+  bi=decomp(bi,fl&63,us);
+  const b=new DataView(bi.buffer,bi.byteOffset,bi.byteLength);let q=16;
+  const bc=b.getInt32(q);q+=4;const blocks=[];
+  for(let i=0;i<bc;i++){blocks.push({u:b.getUint32(q),c:b.getUint32(q+4),f:b.getUint16(q+8)});q+=10}
+  const nc=b.getInt32(q);q+=4;const nodes=[];
+  for(let i=0;i<nc;i++){
+    const off=Number(b.getBigInt64(q)),size=Number(b.getBigInt64(q+8)),f=b.getUint32(q+16);q+=20;
+    const s=q;while(bi[q])q++;nodes.push({off,size,flags:f,name:td.decode(bi.subarray(s,q))});q++;
+  }
+  const data=new Uint8Array(blocks.reduce((a,x)=>a+x.u,0));let w=0;
+  for(const k of blocks){k.co=p;k.uo=w;data.set(decomp(u8.subarray(p,p+k.c),k.f&63,k.u),w);w+=k.u;p+=k.c}
+  const cn=["Sin comprimir","LZMA","LZ4","LZ4HC"];
+  return{info:{"Formato":"UnityFS v"+ver,"Unity":uv,"Compresión":[...new Set(blocks.map(b=>b.f&63))].filter((t,i,a)=>t||a.length===1).map(t=>cn[t]||t).join(" + "),"Archivos":nc},
+    meta:{ver,uv,gen,fl,data,blocks,orig:data.slice(),file:u8},
+    files:nodes.map(n=>({name:n.name,size:n.size,off:n.off,flags:n.flags,data:data.subarray(n.off,n.off+n.size)}))};
+}
+
+/* ---------- SerializedFile ---------- */
+class R{
+  constructor(u,le,p){this.u=u;this.d=new DataView(u.buffer,u.byteOffset,u.byteLength);this.le=le;this.p=p||0}
+  i8(){return this.d.getInt8(this.p++)}u8(){return this.u[this.p++]}
+  i16(){const v=this.d.getInt16(this.p,this.le);this.p+=2;return v}
+  u16(){const v=this.d.getUint16(this.p,this.le);this.p+=2;return v}
+  i32(){const v=this.d.getInt32(this.p,this.le);this.p+=4;return v}
+  u32(){const v=this.d.getUint32(this.p,this.le);this.p+=4;return v}
+  i64(){const v=Number(this.d.getBigInt64(this.p,this.le));this.p+=8;return v}
+  u64(){const v=Number(this.d.getBigUint64(this.p,this.le));this.p+=8;return v}
+  b64(){const v=this.d.getBigInt64(this.p,this.le);this.p+=8;return v>=-9007199254740991n&&v<=9007199254740991n?Number(v):v}
+  bu64(){const v=this.d.getBigUint64(this.p,this.le);this.p+=8;return v<=9007199254740991n?Number(v):v}
+  f32(){const v=this.d.getFloat32(this.p,this.le);this.p+=4;return v}
+  f64(){const v=this.d.getFloat64(this.p,this.le);this.p+=8;return v}
+  skip(n){this.p+=n}align(){this.p=(this.p+3)&~3}
+  bytes(n){const b=this.u.subarray(this.p,this.p+n);this.p+=n;return b}
+  cstr(){const s=this.p;while(this.u[this.p])this.p++;const t=new TextDecoder().decode(this.u.subarray(s,this.p));this.p++;return t}
+}
+const CS="AABB\0AnimationClip\0AnimationCurve\0AnimationState\0Array\0Base\0BitField\0bitset\0bool\0char\0ColorRGBA\0Component\0data\0deque\0double\0dynamic_array\0FastPropertyName\0first\0float\0Font\0GameObject\0Generic Mono\0GradientNEW\0GUID\0GUIStyle\0int\0list\0long long\0map\0Matrix4x4f\0MdFour\0MonoBehaviour\0MonoScript\0m_ByteSize\0m_Curve\0m_EditorClassIdentifier\0m_EditorHideFlags\0m_Enabled\0m_ExtensionPtr\0m_GameObject\0m_Index\0m_IsArray\0m_IsStatic\0m_MetaFlag\0m_Name\0m_ObjectHideFlags\0m_PrefabInternal\0m_PrefabParentObject\0m_Script\0m_StaticEditorFlags\0m_Type\0m_Version\0Object\0pair\0PPtr<Component>\0PPtr<GameObject>\0PPtr<Material>\0PPtr<MonoBehaviour>\0PPtr<MonoScript>\0PPtr<Object>\0PPtr<Prefab>\0PPtr<Sprite>\0PPtr<TextAsset>\0PPtr<Texture>\0PPtr<Texture2D>\0PPtr<Transform>\0Prefab\0Quaternionf\0Rectf\0RectInt\0RectOffset\0second\0set\0short\0size\0SInt16\0SInt32\0SInt64\0SInt8\0staticvector\0string\0TextAsset\0TextMesh\0Texture\0Texture2D\0Transform\0TypelessData\0UInt16\0UInt32\0UInt64\0UInt8\0unsigned int\0unsigned long long\0unsigned short\0vector\0Vector2f\0Vector3f\0Vector4f\0m_ScriptingClassIdentifier\0Gradient\0Type*\0int2_storage\0int3_storage\0BoundsInt\0m_CorrespondingSourceObject\0m_PrefabInstance\0m_PrefabAsset\0FileSize\0Hash128\0";
+const CN={1:"GameObject",4:"Transform",21:"Material",28:"Texture2D",43:"Mesh",48:"Shader",49:"TextAsset",74:"AnimationClip",83:"AudioClip",114:"MonoBehaviour",115:"MonoScript",128:"Font",142:"AssetBundle",213:"Sprite"};
+
+function readBlob(r,ver){
+  const n=r.i32(),sb=r.i32(),nodes=[];
+  for(let i=0;i<n;i++){
+    const o={ver:r.u16(),level:r.u8(),arr:r.u8(),to:r.u32(),no:r.u32(),size:r.i32(),idx:r.i32(),meta:r.i32()};
+    if(ver>=19)r.skip(8);nodes.push(o);
+  }
+  const buf=r.bytes(sb),td=new TextDecoder();
+  const str=off=>{
+    if(off>>>0>=0x80000000){const o=off&0x7FFFFFFF;return CS.slice(o,CS.indexOf("\0",o))}
+    let e=off;while(buf[e])e++;return td.decode(buf.subarray(off,e));
+  };
+  nodes.forEach(x=>{x.type=str(x.to);x.name=str(x.no)});
+  return nodes;
+}
+function readType(r,ver,tt,isRef){
+  const t={cid:r.i32()};
+  if(ver>=16)r.u8();
+  let sti=-1;if(ver>=17)sti=r.i16();
+  if(ver>=13){if((isRef&&sti>=0)||(ver<16&&t.cid<0)||(ver>=16&&t.cid===114))r.skip(16);r.skip(16)}
+  if(tt){
+    if(ver>=12||ver===10)t.nodes=readBlob(r,ver);else throw new Error("Type tree antiguo (v"+ver+") no soportado");
+    if(ver>=21){if(isRef){r.cstr();r.cstr();r.cstr()}else r.skip(4*r.i32())}
+  }
+  return t;
+}
+function parseSF(u8){
+  if(u8.length<24)return null;
+  const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);
+  let dataOff=dv.getUint32(12);const ver=dv.getUint32(8);
+  if(ver<9||ver>40)return null;
+  let p=16;const le=dv.getUint8(p)===0;p+=4;
+  if(ver>=22){p+=4;p+=8;dataOff=Number(dv.getBigInt64(p));p+=16}
+  const r=new R(u8,le,p);
+  const uv=ver>=7?r.cstr():"";if(ver>=8)r.i32();
+  const tt=ver>=13?r.u8()!==0:true;
+  const types=[];for(let n=r.i32(),i=0;i<n;i++)types.push(readType(r,ver,tt,false));
+  const objs=[];
+  const big=ver>=7&&ver<14?r.i32()!==0:false;
+  for(let n=r.i32(),i=0;i<n;i++){
+    let pid;
+    if(big)pid=r.i64();else if(ver<14)pid=r.i32();else{r.align();pid=r.i64()}
+    const bp=r.p,bs=ver>=22?r.i64():r.u32(),sp=r.p,size=r.u32(),ti=r.i32();
+    let type,cid;
+    if(ver<16){cid=r.u16();type=types.find(t=>t.cid===ti)}else{type=types[ti];cid=type.cid}
+    if(ver<11)r.u16();if(ver>=11&&ver<17)r.i16();if(ver===15||ver===16)r.u8();
+    objs.push({pid,off:dataOff+bs,size,cid,type,bp,sp});
+  }
+  return{ver,uv,le,tt,u8,objs,dataOff};
+}
+
+/* lectura genérica por type tree */
+const PRIM={SInt8:r=>r.i8(),UInt8:r=>r.u8(),char:r=>r.u8(),short:r=>r.i16(),SInt16:r=>r.i16(),UInt16:r=>r.u16(),"unsigned short":r=>r.u16(),
+  int:r=>r.i32(),SInt32:r=>r.i32(),"unsigned int":r=>r.u32(),UInt32:r=>r.u32(),"long long":r=>r.b64(),SInt64:r=>r.b64(),
+  "unsigned long long":r=>r.bu64(),UInt64:r=>r.bu64(),float:r=>r.f32(),double:r=>r.f64(),bool:r=>r.u8()!==0};
+function rv(r,nd,i,stop){
+  const n=nd[i];let end=i+1;while(end<nd.length&&nd[end].level>n.level)end++;
+  let v,al=false;
+  if(PRIM[n.type])v=PRIM[n.type](r);
+  else if(n.type==="string"){const raw=r.bytes(r.u32());v=Object.assign(new String(new TextDecoder().decode(raw)),{raw});r.align()}
+  else if(n.type==="TypelessData")v=r.bytes(r.i32());
+  else if(nd[i+1]&&nd[i+1].type==="Array"&&nd[i+1].arr&&end>i+1){
+    al=(nd[i+1].meta&0x4000)!==0;const c=r.i32(),di=i+3;
+    if(c>0&&nd[di].size===1)v=r.bytes(c);
+    else{v=[];for(let k=0;k<c;k++)v.push(rv(r,nd,di)[0])}
+  }else{
+    v={};let j=i+1,cnt=0;
+    while(j<end){const [x,nx]=rv(r,nd,j);v[nd[j].name]=x;j=nx;if(stop&&(nd[j-1].name===stop||++cnt>12))break}
+  }
+  if(al||(n.meta&0x4000))r.align();
+  return[v,end];
+}
+/* escritura por type tree (inversa de rv) */
+function writeObj(nd,val,orig){
+  const out=[],te=new TextEncoder(),tb=new DataView(new ArrayBuffer(8)),P=[];
+  const look=()=>{let x=orig;for(const p of P){if(x==null)return;x=x[p]}return x};
+  const where=()=>P.length?" (en "+P.join(".")+")":"";
+  const le=true,num=(n,f)=>{f();for(let k=0;k<n;k++)out.push(tb.getUint8(k))};
+  const al=()=>{while(out.length&3)out.push(0)};
+  const W={SInt8:1,UInt8:1,char:1,bool:1,short:2,SInt16:2,UInt16:2,"unsigned short":2,int:4,SInt32:4,"unsigned int":4,UInt32:4,float:4,"long long":8,SInt64:8,"unsigned long long":8,UInt64:8,double:8};
+  const bytesOf=(v,o)=>v instanceof Uint8Array?v:(typeof v==="string"&&/^<\d+ bytes>$/.test(v)&&(o instanceof Uint8Array||look() instanceof Uint8Array))?(o instanceof Uint8Array?o:look()):Array.isArray(v)&&v.every(x=>Number.isInteger(x)&&x>=0&&x<256)?Uint8Array.from(v):null;
+  function w(i,v,o){
+    const n=nd[i];let end=i+1;while(end<nd.length&&nd[end].level>n.level)end++;
+    let a=false;const t=n.type;
+    if(W[t]){
+      if(t==="bool")out.push(v?1:0);
+      else if(t==="float")num(4,()=>tb.setFloat32(0,+v,le));
+      else if(t==="double")num(8,()=>tb.setFloat64(0,+v,le));
+      else if(W[t]===1)out.push((+v)&255);
+      else if(W[t]===2)num(2,()=>tb.setUint16(0,(+v)&65535,le));
+      else if(W[t]===4)num(4,()=>tb.setUint32(0,(+v)>>>0,le));
+      else num(8,()=>tb.setBigUint64(0,BigInt.asUintN(64,typeof v==="string"?BigInt(v.replace(/n$/,"")):typeof v==="bigint"?v:BigInt(Math.trunc(+v))),le));
+    }else if(t==="string"){
+      const same=o&&o.raw&&String(o)===String(v),b=same?o.raw:te.encode(String(v));
+      num(4,()=>tb.setUint32(0,b.length,le));b.forEach(x=>out.push(x));al();
+    }else if(t==="TypelessData"){
+      const b=bytesOf(v,o);if(!b)throw new Error("TypelessData inválido en "+n.name+where());
+      num(4,()=>tb.setInt32(0,b.length,le));b.forEach(x=>out.push(x));
+    }else if(nd[i+1]&&nd[i+1].type==="Array"&&nd[i+1].arr&&end>i+1){
+      a=(nd[i+1].meta&0x4000)!==0;const di=i+3,b=nd[di].size===1?bytesOf(v,o):null;
+      if(b){num(4,()=>tb.setInt32(0,b.length,le));b.forEach(x=>out.push(x))}
+      else{
+        if(!Array.isArray(v))throw new Error("se esperaba una lista en "+n.name+where()+` [recibió ${typeof v==="string"?JSON.stringify(v).slice(0,40):v===null?"null":typeof v}; original ${o instanceof Uint8Array?"bytes":Array.isArray(o)?"lista":typeof o}; elemento de ${nd[di].size} byte(s)]`);
+        num(4,()=>tb.setInt32(0,v.length,le));
+        for(let k=0;k<v.length;k++){P.push(k);w(di,v[k],Array.isArray(o)?o[k]:undefined);P.pop()}
+      }
+    }else{
+      if(v===null||typeof v!=="object")throw new Error("se esperaba un objeto en "+n.name+where());
+      let j=i+1;
+      while(j<end){
+        if(!(nd[j].name in v))throw new Error("falta el campo "+nd[j].name+where());
+        P.push(nd[j].name);w(j,v[nd[j].name],o&&o[nd[j].name]);P.pop();
+        let e=j+1;while(e<nd.length&&nd[e].level>nd[j].level)e++;j=e;
+      }
+    }
+    if(a||(n.meta&0x4000))al();
+  }
+  w(0,val,orig);
+  return Uint8Array.from(out);
+}
+function readObj(sf,o,stop){
+  const nd=o.type&&o.type.nodes;if(!nd)return null;
+  return o.newData?rv(new R(o.newData,sf.le,0),nd,0,stop)[0]:rv(new R(sf.u8,sf.le,o.off),nd,0,stop)[0];
+}
+
+/* ---------- Texturas ---------- */
+const TF={1:"Alpha8",3:"RGB24",4:"RGBA32",5:"ARGB32",7:"RGB565",10:"DXT1",12:"DXT5",13:"RGBA4444",14:"BGRA32",25:"BC7",34:"ETC_RGB4",47:"ETC2_RGBA8"};
+function streamData(sd){
+  if(!sd||!sd.path||!sd.size)return null;
+  const fn=String(sd.path).split("/").pop(),f=files.find(x=>x.name.endsWith(fn));
+  return f?f.data.subarray(sd.offset,sd.offset+sd.size):null;
+}
+function decodeTex(v){
+  const w=v.m_Width,h=v.m_Height,f=v.m_TextureFormat;
+  let d=v["image data"];if(!d||!d.length)d=streamData(v.m_StreamData);
+  if(!d||!d.length)return{err:"El asset no contiene datos de imagen."};
+  const px=new Uint8ClampedArray(w*h*4),N=w*h;
+  if(f===4)px.set(d.subarray(0,N*4));
+  else if(f===14)for(let i=0;i<N;i++){px[i*4]=d[i*4+2];px[i*4+1]=d[i*4+1];px[i*4+2]=d[i*4];px[i*4+3]=d[i*4+3]}
+  else if(f===5)for(let i=0;i<N;i++){px[i*4]=d[i*4+1];px[i*4+1]=d[i*4+2];px[i*4+2]=d[i*4+3];px[i*4+3]=d[i*4]}
+  else if(f===3)for(let i=0;i<N;i++){px[i*4]=d[i*3];px[i*4+1]=d[i*3+1];px[i*4+2]=d[i*3+2];px[i*4+3]=255}
+  else if(f===1)for(let i=0;i<N;i++){px[i*4]=px[i*4+1]=px[i*4+2]=255;px[i*4+3]=d[i]}
+  else if(f===13)for(let i=0;i<N;i++){const x=d[i*2]|(d[i*2+1]<<8);px[i*4]=(x>>12&15)*17;px[i*4+1]=(x>>8&15)*17;px[i*4+2]=(x>>4&15)*17;px[i*4+3]=(x&15)*17}
+  else if(f===7)for(let i=0;i<N;i++){const x=d[i*2]|(d[i*2+1]<<8);px[i*4]=(x>>11)*255/31;px[i*4+1]=(x>>5&63)*255/63;px[i*4+2]=(x&31)*255/31;px[i*4+3]=255}
+  else if(f===10||f===12){
+    const bw=(w+3)>>2,bh=(h+3)>>2,bs=f===10?8:16,c565=x=>[(x>>11)*255/31,(x>>5&63)*255/63,(x&31)*255/31];
+    for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){
+      const o=(by*bw+bx)*bs,co=o+(f===12?8:0),c0=d[co]|(d[co+1]<<8),c1=d[co+2]|(d[co+3]<<8),a=c565(c0),b=c565(c1),cols=[a,b];
+      if(c0>c1||f===12){cols[2]=a.map((x,k)=>(2*x+b[k])/3);cols[3]=a.map((x,k)=>(x+2*b[k])/3)}
+      else{cols[2]=a.map((x,k)=>(x+b[k])/2);cols[3]=null}
+      const bits=(d[co+4]|(d[co+5]<<8)|(d[co+6]<<16)|(d[co+7]<<24))>>>0;
+      let al=null;
+      if(f===12){
+        const a0=d[o],a1=d[o+1],t=[a0,a1];
+        for(let i=2;i<8;i++)t[i]=a0>a1?((8-i)*a0+(i-1)*a1)/7:i<6?((6-i)*a0+(i-1)*a1)/5:i===6?0:255;
+        const lo=d[o+2]|(d[o+3]<<8)|(d[o+4]<<16),hi=d[o+5]|(d[o+6]<<8)|(d[o+7]<<16);
+        al=k=>t[((k<8?lo>>(3*k):hi>>(3*(k-8)))&7)];
+      }
+      for(let k=0;k<16;k++){
+        const x=bx*4+(k&3),y=by*4+(k>>2);if(x>=w||y>=h)continue;
+        const c=cols[(bits>>(2*k))&3],i=(y*w+x)*4;
+        if(c){px[i]=c[0];px[i+1]=c[1];px[i+2]=c[2];px[i+3]=al?al(k):255}
+      }
+    }
+  }else return{err:"Formato de textura "+(TF[f]||f)+" aún no soportado para vista previa. Puedes exportar los datos crudos."};
+  const cv=document.createElement("canvas");cv.width=w;cv.height=h;
+  const im=new ImageData(w,h),rowB=w*4;
+  for(let y=0;y<h;y++)im.data.set(px.subarray(y*rowB,(y+1)*rowB),(h-1-y)*rowB); // Unity guarda las filas al revés
+  cv.getContext("2d").putImageData(im,0,0);
+  return{cv};
+}
+const toPNG=cv=>new Promise(res=>cv.toBlob(async b=>res(new Uint8Array(await b.arrayBuffer())),"image/png"));
+
+/* ---------- Exportación ---------- */
+const clean=s=>String(s||"").replace(/[\\/:*?"<>|]/g,"_");
+const dumpRep=(k,x)=>x instanceof Uint8Array?(Array.from(x)):x instanceof String?String(x):typeof x==="bigint"?x+"n":Object.is(x,-0)?"__NZ__":typeof x==="number"&&!isFinite(x)?String(x):x;
+const bin2str=b=>{let r="";for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return r};
+const HX=Array.from({length:256},(_,i)=>i.toString(16).padStart(2,"0"));
+function shProgs(a){
+  if(a.cls!=="Shader"||!a.v||!a.v.compressedBlob||!a.v.compressedBlob.length)return null;
+  const sh=shaderInfo(a);if(!sh.subs.length)return null;
+  return sh.subs.map((p,n)=>{const t=tr(p.dec)>.9;let h="";if(!t)for(let i=0;i<p.dec.length;i++)h+=HX[p.dec[i]];
+    return{n,plataforma:p.plat,indice:p.j,bytes:p.dec.length,formato:t?"texto":"hex",datos:t?bin2str(p.dec):h}});
+}
+const dump=a=>{const P=shProgs(a);return JSON.stringify(P?{...a.v,_programas:P}:(a.v||{}),dumpRep,2).replace(/"__NZ__"/g,"-0")};
+function raw(a){return a.obj.newData||a.sf.u8.subarray(a.obj.off,a.obj.off+a.obj.size)}
+async function exportAsset(a,withJson){
+  const v=a.v||(a.v=readObj(a.sf,a.obj)),base=clean(a.name)||"asset_"+a.pid,u=new TextEncoder();
+  if(!v)return null;
+  if(a.cls==="Texture2D"){const t=decodeTex(v);if(t.cv)return{name:base+".png",data:await toPNG(t.cv)}}
+  if(a.cls==="TextAsset"){const s=v.m_Script;return{name:base+"__"+a.pid+".txt",data:s&&s.raw?s.raw:(s instanceof Uint8Array?s:u.encode(String(s||"")))}}
+  if(a.cls==="AudioClip"){
+    const d=v.m_AudioData&&v.m_AudioData.length?v.m_AudioData:v.m_Resource?streamData({path:v.m_Resource.m_Source,offset:v.m_Resource.m_Offset,size:v.m_Resource.m_Size}):null;
+    if(d)return{name:base+(String.fromCharCode(...d.subarray(0,4))==="FSB5"?".fsb":".bin"),data:d};
+  }
+  if(a.cls==="Shader")return{name:clean(a.name||"shader")+"__"+a.pid+"_datos.txt",data:u.encode(dump(a))};
+  return withJson?{name:base+"__"+a.pid+"_datos.txt",data:u.encode(dump(a))}:null;
+}
+const IOS=!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.guardar);
+const nativo=m=>window.webkit.messageHandlers.abrir.postMessage({modo:m});
+const __rx={};
+window.__ini=(k,n)=>{__rx[k]={n:n,p:[]};try{status("Leyendo "+n+"…")}catch(e){}};
+window.__parte=(k,b)=>{const t=atob(b),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);__rx[k].p.push(u)};
+window.__listo=(m,ks)=>{const fs=ks.map(k=>new File(__rx[k].p,__rx[k].n));ks.forEach(k=>delete __rx[k]);
+  if(m==="open"){if(fs[0])load(fs[0])}else{const t=importTarget;importTarget=null;if(fs.length)importTxt(fs,t)}};
+const save=(name,data)=>{const x=document.createElement("a");x.href=URL.createObjectURL(new Blob([data]));x.download=name;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(x.href),4000)};
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=d=>{let c=0xFFFFFFFF;for(let i=0;i<d.length;i++)c=crcT[(c^d[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function makeZip(list){
+  const te=new TextEncoder(),parts=[],cen=[],used=new Set();let off=0;
+  for(const f of list){
+    let nm=f.name.replace(/^archive:\//,"");while(used.has(nm))nm="_"+nm;used.add(nm);
+    const n=te.encode(nm),crc=crc32(f.data),sz=f.data.length,h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,n.length,true);
+    parts.push(h,n,f.data);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x800,true);c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,n.length,true);c.setUint32(42,off,true);
+    cen.push(c,n);off+=30+n.length+sz;
+  }
+  const cs=cen.reduce((a,x)=>a+x.byteLength,0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,list.length,true);e.setUint16(10,list.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,e]);
+}
+const status=(t,c)=>{const f=$("status");f.textContent=t;f.className=c||""};
+const fmt=n=>n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(2)+" MB";
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+/* ---------- Shaders ---------- */
+const shName=(a,s,x)=>clean(a.name||"shader")+"__"+a.pid+(s?`_p${s.plat}_${s.j}${x||".txt"}`:".shader.txt");
+const prn=c=>c===9||c===10||c===13||(c>=32&&c<127);
+function readable(b){
+  if(tr(b)>.9)return{t:Array.from(b,c=>String.fromCharCode(c)).join(""),k:"texto"};
+  let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));
+  const m=s.search(/#version|#ifdef/);
+  if(m>=0){let sub=b.subarray(m),e=sub.length;while(e>0&&!prn(sub[e-1]))e--;sub=sub.subarray(0,e);
+    if(tr(sub)>.9)return{t:Array.from(sub,c=>String.fromCharCode(c)).join(""),k:"código GLSL"}}
+  const r=s.match(/[\x20-\x7e\t\n\r]{6,}/g)||[];
+  return{t:r.join("\n"),k:"cadenas de texto"};
+}
+function hexdump(b,max=16384){
+  const n=Math.min(b.length,max),L=[];
+  for(let i=0;i<n;i+=16){const r=b.subarray(i,Math.min(i+16,n));
+    L.push(i.toString(16).padStart(8,"0")+"  "+Array.from(r,x=>x.toString(16).padStart(2,"0")).join(" ").padEnd(47)+"  "+Array.from(r,x=>x>=32&&x<127?String.fromCharCode(x):".").join(""))}
+  if(b.length>n)L.push("… "+(b.length-n)+" bytes más (exporta el .bin para verlos todos)");
+  return L.join("\n");
+}
+const tr=d=>{const n=Math.min(d.length,4000);if(!n)return 0;let k=0;for(let i=0;i<n;i++){const c=d[i];if(c===9||c===10||c===13||(c>=32&&c<127))k++}return k/n};
+const b2c=b=>String.fromCharCode(b===10||b===9||(b>=32&&b<127)?b:b<32?0x2400+b:0xE000+b);
+const c2b=c=>c>=0xE000?c-0xE000:c>=0x2400&&c<0x2420?c-0x2400:c;
+function shaderInfo(a){
+  if(a.sh)return a.sh;
+  const v=a.v,subs=[],errs=[],blob=v.compressedBlob,norm=x=>Array.isArray(x)&&x.length&&Array.isArray(x[0])?x:(x||[]).map(y=>[y]);
+  if(blob&&blob.length){
+    const O=norm(v.offsets),C=norm(v.compressedLengths),D=norm(v.decompressedLengths),P=v.platforms||[];
+    O.forEach((row,i)=>row.forEach((off,j)=>{
+      try{const dl=D[i][j],comp=blob.subarray(off,off+C[i][j]),map=new Int32Array(dl).fill(-1);
+        subs.push({plat:P[i]??i,j,comp,dl,map,dec:lz4(comp,dl,map)})}catch(e){errs.push(e.message)}
+    }));
+  }
+  const sr=v.m_Script&&v.m_Script.raw&&v.m_Script.raw.length?v.m_Script.raw:null;
+  return a.sh={script:!!sr,script_raw:sr,subs,errs};
+}
+function shaderWhy(a){
+  const b=a.v&&a.v.compressedBlob,sh=shaderInfo(a);
+  return b&&b.length?`El shader tiene ${fmt(b.length)} de código compilado, pero no se pudo descomprimir (${sh.errs[0]||"formato de compresión desconocido"}).`
+    :"Este shader no trae código dentro del archivo (compressedBlob vacío). Los builds de Unity no guardan el texto original del shader, solo su versión compilada.";
+}
+function applySub(s,nb){
+  const old=s.dec,bak=s.comp.slice();
+  for(let i=0;i<nb.length;i++)if(nb[i]!==old[i]&&s.map[i]>=0)s.comp[s.map[i]]=nb[i];
+  const m2=new Int32Array(s.dl).fill(-1),chk=lz4(s.comp,s.dl,m2);let bad=0;
+  for(let i=0;i<nb.length;i++)if(chk[i]!==nb[i])bad++;
+  if(bad){s.comp.set(bak);return bad+" caracteres no se pueden dejar como los escribiste: ese texto está repetido dentro de la compresión. Cambia solo texto que no se repita, o cámbialo igual en todas sus apariciones."}
+  s.dec=chk;s.map=m2;return"";
+}
+function shaderView(a,v){
+  const sh=shaderInfo(a),items=[];
+  if(sh.script)items.push({t:"Código fuente (m_Script)",get:()=>sh.script_raw});
+  sh.subs.forEach(s=>items.push({t:`Plataforma ${s.plat}, programa ${s.j} (${fmt(s.dl)})`,get:()=>s.dec,s}));
+  if(!items.length){v.innerHTML='<div class="empty">'+esc(shaderWhy(a))+' La pestaña Datos muestra todos sus campos.</div>';return}
+  const sel=document.createElement("select"),ta=document.createElement("textarea"),ap=document.createElement("button"),ex=document.createElement("button"),msg=document.createElement("span"),row=document.createElement("div");
+  row.style.cssText="display:flex;flex-wrap:wrap;gap:8px;align-items:center";
+  ta.spellcheck=false;ta.style.cssText="width:100%;height:58vh;margin-top:8px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:8px;font:12.5px/1.5 var(--mono);white-space:pre;tab-size:4";
+  const vw=document.createElement("select"),ex2=document.createElement("button");
+  vw.add(new Option("Vista: texto legible","0"));vw.add(new Option("Vista: hex","1"));
+  ap.textContent="Aplicar cambios";ex.textContent="Exportar original (.txt/.bin)";ex2.textContent="Exportar texto legible (.txt)";
+  ex.onclick=()=>{const it=items[sel.value],b=it.get(),n=shName(a,it.s,it.s&&tr(b)<=.9?".bin":undefined);save(n,b);status("Exportado "+n+" ("+b.length+" bytes)","ok")};
+  ex2.onclick=()=>{const it=items[sel.value],r=readable(it.get());if(!r.t){status("Este programa no tiene texto legible; usa la vista hex o el .bin.","err");return}const n=shName(a,it.s,"_legible.txt");save(n,new TextEncoder().encode(r.t));status("Exportado "+n+" ("+r.k+")","ok")};items.forEach((it,k)=>sel.add(new Option(it.t,k)));
+  const say=(t,bad)=>{msg.textContent=t;msg.style.color=bad?"var(--bad)":"var(--muted)"};
+  const upd=()=>{const n=items[sel.value].get().length,m=ta.value.length;ap.disabled=ta.readOnly||m!==n;say(m===n?`${m} de ${n} caracteres: mismo tamaño`:`${m} de ${n} caracteres: debe quedar exactamente en ${n}`,m!==n)};
+  const show=()=>{const b=items[sel.value].get(),isT=tr(b)>.9,hx=vw.value==="1";
+    if(isT&&!hx){ta.readOnly=false;ta.value=Array.from(b,b2c).join("");upd();return}
+    ta.readOnly=true;ap.disabled=true;const r=readable(b);
+    ta.value=hx?hexdump(b):(r.t||"(este programa no trae texto legible; cambia a la vista hex)");
+    say(isT?"Vista hex (solo lectura).":`Programa compilado (binario). Se muestra ${hx?"en hex":"el "+r.k+" que contiene"}; no se edita como texto.`)};
+  sel.onchange=show;vw.onchange=show;ta.oninput=upd;
+  ap.onclick=()=>{
+    const it=items[sel.value],nb=Uint8Array.from(ta.value,c=>c2b(c.charCodeAt(0)));
+    if(nb.some(x=>x>255)){say("Hay caracteres fuera de ASCII; no caben en 1 byte.",true);return}
+    const e=it.s?applySub(it.s,nb):(it.get().set(nb),"");
+    if(e){say(e,true);return}
+    modified=true;$("exMod").disabled=false;say("Aplicado con el mismo tamaño. Pulsa “Guardar bundle modificado”.");
+  };
+  row.append(sel,vw,ex,ex2,ap,msg);v.append(row,ta);show();
+}
+async function readZip(buf){
+  const u=new Uint8Array(buf),dv=new DataView(buf),td=new TextDecoder();let e=u.length-22;
+  while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw new Error("zip inválido");
+  const n=dv.getUint16(e+10,true),res=[];let p=dv.getUint32(e+16,true);
+  for(let i=0;i<n;i++){
+    const m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=td.decode(u.subarray(p+46,p+46+nl));p+=46+nl+el+cl;
+    if(name.endsWith("/"))continue;
+    const st=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),rawd=u.subarray(st,st+cs);
+    res.push({name:name.split("/").pop(),arrayBuffer:async()=>{
+      if(m===0)return rawd.slice().buffer;
+      const ds=new DecompressionStream("deflate-raw"),w=ds.writable.getWriter();w.write(rawd);w.close();
+      return new Response(ds.readable).arrayBuffer()}});
+  }
+  return res;
+}
+/* Mezcla lo importado sobre el original: acepta {"Array":[...]} de UABEA y conserva los campos ausentes */
+function mezclar(n,o){
+  if(n===undefined)return o;
+  if(typeof n==="string"&&/^<\d+ bytes>$/.test(n))return o!==undefined?o:[]; // marcador sin datos: se conservan los bytes originales
+  if(n&&typeof n==="object"&&Array.isArray(n.Array)&&Object.keys(n).length===1)n=n.Array;
+  if(Array.isArray(n))return n.map((x,i)=>mezclar(x,Array.isArray(o)?(o[i]!==undefined?o[i]:o[0]):undefined));
+  if(n&&typeof n==="object"){
+    const b=o&&typeof o==="object"&&!Array.isArray(o)&&!(o instanceof Uint8Array)&&!(o instanceof String)?o:{},r={};
+    for(const k of new Set([...Object.keys(b),...Object.keys(n)]))r[k]=mezclar(n[k],b[k]);
+    return r;
+  }
+  return n;
+}
+/* Nombre del shader: el último m_Name, el de m_ParsedForm */
+function nombreShader(sf,o){
+  try{const v=readObj(sf,o,"m_ParsedForm"),n=v&&v.m_ParsedForm&&v.m_ParsedForm.m_Name;return n!=null?String(n):""}catch(e){return ""}
+}
+async function importTxt(list,target){
+  const out=[];let ok=0,all=[];
+  for(const f of list){
+    if(/\.zip$/i.test(f.name)){try{all.push(...await readZip(await f.arrayBuffer()))}catch(e){out.push([0,f.name,e.message])}}else all.push(f);
+  }
+  const who=a=>` → ${a.cls} «${a.name||"sin nombre"}» (Path ID ${a.pid})`;
+  for(const f of all){
+    if(/_legible\.txt$/.test(f.name))continue;
+    try{
+      // 1) datos crudos de cualquier asset: nombre_PathID.dat
+      const rw=(target&&/\.dat$/i.test(f.name))?[f.name,"",String(target.pid)]:f.name.match(/^(.*)_(-?\d+)(?:\s*\(\d+\))?\.dat$/);
+      if(rw){
+        const c=assets.filter(x=>String(x.pid)===rw[2]),a=target||c.find(x=>clean(x.name||"asset_"+x.pid)===rw[1])||c[0];
+        if(!a){out.push([0,f.name,"no hay un asset con ese Path ID en el bundle abierto"]);continue}
+        let nb=new Uint8Array(await f.arrayBuffer()),aj="";
+        if(nb.length!==a.size&&bmeta){
+          const antes=a.size;a.obj.newData=nb;a.size=nb.length;a.v=null;a.sh=null;resized=true;ok++;
+          out.push([1,f.name,`asset reemplazado: ${nb.length} bytes (antes ${antes}). El bundle se reconstruirá al guardar`+who(a)]);continue}
+        if(nb.length!==a.size){
+          aj=nb.length>a.size?` (OJO: sobraban ${nb.length-a.size} bytes y se recortaron al final)`:` (faltaban ${a.size-nb.length} bytes y se rellenaron con ceros al final)`;
+          const t=new Uint8Array(a.size);t.set(nb.subarray(0,a.size));nb=t}
+        const cu=raw(a);let ch=0;for(let i=0;i<nb.length;i++)if(cu[i]!==nb[i])ch++;
+        if(!ch){out.push([1,f.name,"sin cambios"+aj+who(a)]);continue}
+        cu.set(nb);a.v=null;a.sh=null;ok++;out.push([1,f.name,ch+" bytes cambiados, tamaño final igual al original ("+a.size+" bytes)"+aj+who(a)]);continue;
+      }
+      // 2) texto: con Path ID en el nombre, o solo por nombre
+      let m=null;
+      if(target&&/\.(txt|json)$/i.test(f.name)){const t0=(await f.text()).trimStart();if(t0[0]==="{")m=[f.name,"",String(target.pid),"_datos"]}
+      if(!m)m=f.name.match(/^(.*)__(-?\d+)(_p(-?\d+)_(\d+)|\.shader|_datos)?(?:\s*\(\d+\))?\.(?:txt|bin)$/);
+      if(!m){const u=f.name.match(/^(.*?)-(?:CAB-.*-|[^-]*\.assets-)(-?\d+)\.json$/i);if(u)m=[u[0],u[1],u[2],"_datos"]}
+      if(!m){
+        const n=f.name.match(/^(.*?)(_p(-?\d+)_(\d+)|\.shader)?(?:\s*\(\d+\))?\.(?:txt|bin)$/);
+        if(!n){out.push([0,f.name,"nombre no reconocido; usa el archivo tal como lo exportó esta herramienta (.txt, .dat o .zip) sin cambiar el nombre"]);continue}
+        m=[n[0],n[1],undefined,n[2],n[3],n[4]];
+      }
+      if(!m[3]&&/\.json$/i.test(f.name))m=[m[0],m[1],m[2],"_datos"];
+      if(m[3]==="_datos"){
+        const c=assets.filter(x=>String(x.pid)===m[2]),a=target||c.find(x=>clean(x.name)===m[1])||c[0];
+        if(!a){out.push([0,f.name,"no hay un asset con ese Path ID en el bundle abierto"]);continue}
+        if(!a.obj.type||!a.obj.type.nodes){out.push([0,f.name,"este asset no tiene type tree"+who(a)]);continue}
+        if(!a.v)a.v=readObj(a.sf,a.obj);
+        let val;try{val=JSON.parse((await f.text()).replace(/^\uFEFF/,""))}catch(e){out.push([0,f.name,"JSON inválido: "+e.message+who(a)]);continue}
+        const clave=k=>Object.keys(val||{}).find(x=>x.toLowerCase()===k);
+        const kf=clave("m_parsedform"),kn=clave("m_name");
+        if(a.cls==="Shader"&&(kf||kn)){
+          // solo m_Name y m_ParsedForm; programas, blob y offsets quedan los del original
+          const nv=Object.assign({},a.v);
+          if(kn)nv.m_Name=String(val[kn]);
+          if(kf)nv.m_ParsedForm=mezclar(val[kf],a.v.m_ParsedForm);
+          // el código compilado viaja junto con m_ParsedForm: o entran los cinco campos o ninguno
+          const comp=["platforms","offsets","compressedLengths","decompressedLengths","compressedBlob","stageCounts"].filter(k=>k in a.v);
+          const trae=comp.includes("compressedBlob")&&comp.every(k=>val[k]!==undefined&&!/<\d+ bytes>/.test(JSON.stringify(val[k])));
+          if(trae)for(const k of comp)nv[k]=mezclar(val[k],a.v[k]);
+          const viejo=a.v.m_ParsedForm&&String(a.v.m_ParsedForm.m_Name),nuevoN=nv.m_ParsedForm&&String(nv.m_ParsedForm.m_Name);
+          if(!trae&&viejo!==nuevoN){out.push([0,f.name,"no se importó: es otro shader y el archivo no trae compressedBlob (cerraría el juego). Vuelve a exportarlo con esta versión"+who(a)]);continue}
+          const nb=writeObj(a.obj.type.nodes,nv,a.v),cu=raw(a);
+          const igual=nb.length===cu.length;
+          if(igual&&nb.every((x,i)=>x===cu[i])){out.push([1,f.name,"sin cambios"+who(a)]);continue}
+          if(igual){cu.set(nb)}
+          else if(bmeta){a.obj.newData=nb;a.size=nb.length;resized=true}
+          else{out.push([0,f.name,`el resultado mide ${nb.length} bytes y el original ${cu.length}; este formato no permite cambiar el tamaño`+who(a)]);continue}
+          a.v=null;a.sh=null;ok++;
+          out.push([1,f.name,"importado m_Name / m_ParsedForm ("+nb.length+" bytes)"+(trae?" con su código compilado":"; código compilado original")+who(a)]);continue;
+        }
+        const isSh=!!target&&a.cls==="Shader"&&Array.isArray(val._programas);
+        const doReplace=()=>{
+          if(!bmeta){out.push([0,f.name,"este formato no permite reemplazar el shader por otro de distinto tamaño"+who(a)]);return}
+          const er=buildShaderBlob(val);
+          if(er){out.push([0,f.name,er+who(a)]);return}
+          delete val._programas;
+          if(hasPlaceholder(val)){out.push([0,f.name,"el volcado trae bloques «<N bytes>» que no incluye; vuelve a exportar ese shader con esta versión"+who(a)]);return}
+          if(a.v&&a.v.m_Name!=null)val.m_Name=String(a.v.m_Name);
+          const nb2=writeObj(a.obj.type.nodes,val,a.v),cur=raw(a);
+          if(nb2.length===cur.length)cur.set(nb2);
+          else{a.obj.newData=nb2;a.size=nb2.length;resized=true}
+          const antes=cur.length;a.v=null;a.sh=null;ok++;
+          out.push([1,f.name,`shader reemplazado/recomprimido (${nb2.length} bytes, antes ${antes}); conserva el nombre del original. Guarda el bundle`+who(a)]);
+        };
+        if(isSh){
+          let same=false;
+          try{const s0=shaderInfo(a);same=val._programas.length===s0.subs.length&&val._programas.every((p,k)=>String(p.plataforma)===String(s0.subs[k].plat)&&decodeProg(p).length===s0.subs[k].dec.length)}catch(e){}
+          if(!same){doReplace();continue}
+        }
+        let pc=0,pbad=0;const perr=[];
+        if(a.cls==="Shader"&&Array.isArray(val._programas)){
+          const sh=shaderInfo(a);
+          for(const p of val._programas){
+            const sp=sh.subs[p.n],tag=`programa ${p.n} (plataforma ${p.plataforma}, índice ${p.indice})`;
+            if(!sp){perr.push([0,f.name,tag+": no existe en este shader"+who(a)]);pbad++;continue}
+            let nb2;
+            if(p.formato==="hex"){const h=String(p.datos).replace(/\s+/g,"");
+              if(!/^([0-9a-fA-F]{2})*$/.test(h)){perr.push([0,f.name,tag+": el hex no es válido"+who(a)]);pbad++;continue}
+              nb2=Uint8Array.from(h.match(/../g)||[],x=>parseInt(x,16))}
+            else{const st=String(p.datos);nb2=new Uint8Array(st.length);let bad=false;
+              for(let i=0;i<st.length;i++){const c=st.charCodeAt(i);if(c>255){bad=true;break}nb2[i]=c}
+              if(bad){perr.push([0,f.name,tag+": hay caracteres fuera de ASCII/Latin-1 (no caben en 1 byte)"+who(a)]);pbad++;continue}}
+            const L=sp.dec.length;
+            if(nb2.length>L){let e=nb2.length;while(e>L&&(nb2[e-1]===10||nb2[e-1]===13||nb2[e-1]===32||nb2[e-1]===9))e--;nb2=nb2.subarray(0,Math.max(e,L))}
+            else if(nb2.length<L&&p.formato!=="hex"){const t=new Uint8Array(L).fill(32);t.set(nb2);nb2=t}
+            if(nb2.length!==L){perr.push([0,f.name,`${tag}: tiene ${nb2.length} bytes y el original ${L}; debe quedar igual`+who(a)]);pbad++;continue}
+            let d2=0;for(let i=0;i<L;i++)if(nb2[i]!==sp.dec[i])d2++;
+            if(!d2)continue;
+            const er=applySub(sp,nb2);
+            if(er){perr.push([0,f.name,tag+": "+er+who(a)]);pbad++;continue}
+            pc++;
+          }
+        }
+        if(pbad&&isSh){doReplace();continue}
+        perr.forEach(x=>out.push(x));
+        delete val._programas;
+        const nodes=a.obj.type.nodes,cu=raw(a),base=writeObj(nodes,JSON.parse(dump(a)),a.v);
+        let fid=base.length<=cu.length;for(let i=0;fid&&i<cu.length;i++)if(cu[i]!==(i<base.length?base[i]:0))fid=false;
+        let nb=writeObj(nodes,val,a.v),aj="";
+        if(!fid&&nb.length===base.length){const p=cu.slice();for(let i=0;i<nb.length;i++)if(nb[i]!==base[i])p[i]=nb[i];nb=p}
+        else if(!fid)aj=" (aviso: este asset no se reescribe idéntico; revisa el resultado)";
+        if(nb.length!==a.size&&bmeta){a.obj.newData=nb;a.size=nb.length;a.v=null;a.sh=null;resized=true;ok++;out.push([1,f.name,"importado con nuevo tamaño ("+nb.length+" bytes)"+who(a)]);continue}
+        if(nb.length!==a.size){
+          if(nb.length>a.size)aj+=` (OJO: sobraban ${nb.length-a.size} bytes y se recortaron al final; el final del asset puede quedar incompleto)`;
+          else aj+=` (faltaban ${a.size-nb.length} bytes y se rellenaron con ceros al final)`;
+          const t=new Uint8Array(a.size);t.set(nb.subarray(0,a.size));nb=t}
+        let ch=0;for(let i=0;i<nb.length;i++)if(cu[i]!==nb[i])ch++;
+        if(!ch&&!pc){if(!pbad)out.push([1,f.name,"sin cambios"+aj+who(a)]);continue}
+        cu.set(nb);a.v=null;a.sh=null;ok++;
+        out.push([1,f.name,(pc?pc+" programa(s) de shader modificados; ":"")+ch+" bytes de campos cambiados, tamaño final igual al original ("+a.size+" bytes)"+aj+(pbad?` (${pbad} programa(s) con error, ver arriba)`:"")+who(a)]);continue;
+      }
+      const want=m[3]?"Shader":"TextAsset";
+      let c=assets.filter(x=>x.cls===want&&(m[2]===undefined?clean(x.name||"shader")===m[1]:String(x.pid)===m[2]));
+      if(m[2]===undefined&&c.length>1){out.push([0,f.name,`hay ${c.length} assets con ese nombre; usa el nombre original con el Path ID`]);continue}
+      const a=c.find(x=>clean(x.name||"shader")===m[1]||clean(x.name)===m[1])||c[0];
+      if(!a){out.push([0,f.name,"no hay un "+want+" que corresponda en el bundle abierto (abre primero el mismo bundle)"]);continue}
+      if(!a.v)a.v=readObj(a.sf,a.obj);
+      let tgs=null,old=null;
+      if(m[4]){tgs=shaderInfo(a).subs.find(x=>String(x.plat)===m[4]&&String(x.j)===m[5]);old=tgs&&tgs.dec}
+      else if(m[3]===".shader")old=shaderInfo(a).script_raw;
+      else{const q=a.v.m_Script;old=q&&q.raw?q.raw:(q instanceof Uint8Array?q:null)}
+      if(!old){out.push([0,f.name,"ese contenido no existe en el asset"+who(a)]);continue}
+      let nb=new Uint8Array(await f.arrayBuffer()),aj="";
+      if(nb.length>old.length){
+        let e=nb.length;while(e>old.length&&(nb[e-1]===10||nb[e-1]===13||nb[e-1]===32||nb[e-1]===9))e--;
+        if(e<nb.length){aj=` (se quitaron ${nb.length-Math.max(e,old.length)} bytes de espacio final)`;nb=nb.subarray(0,Math.max(e,old.length))}
+      }else if(nb.length<old.length&&tr(old)>.9){
+        const t=new Uint8Array(old.length).fill(32);t.set(nb);aj=` (se rellenaron ${old.length-nb.length} espacios al final)`;nb=t;
+      }
+      if(nb.length!==old.length){out.push([0,f.name,`tiene ${nb.length} bytes y el original ${old.length} (${nb.length>old.length?"sobran ":"faltan "}${Math.abs(nb.length-old.length)}). Debe quedar igual.`+who(a)]);continue}
+      let ch=0;for(let i=0;i<nb.length;i++)if(nb[i]!==old[i])ch++;
+      if(!ch){out.push([1,f.name,"sin cambios"+who(a)]);continue}
+      const e=tgs?applySub(tgs,nb):(old.set(nb),"");
+      if(e){out.push([0,f.name,e+who(a)]);continue}
+      if(want==="TextAsset")a.v=null; // se vuelve a leer con el texto nuevo
+      ok++;out.push([1,f.name,ch+" bytes cambiados, mismo tamaño ("+nb.length+" bytes)"+aj+who(a)]);
+    }catch(e){out.push([0,f.name,e.message])}
+  }
+  if(ok){modified=true;$("exMod").disabled=false}
+  if(ok)for(const a of assets)if(a.cls==="Shader")a.name=nombreShader(a.sf,a.obj)||a.name;
+  cur=null;renderList();$("meta").textContent="Resultado de la importación";
+  const txt=out.map(x=>(x[0]?"✔ ":"✘ ")+x[1]+": "+x[2]).join("\n");
+  $("view").innerHTML="<pre>"+esc(txt)+"</pre>"+(ok?'<p style="color:var(--accent)">Ahora pulsa “Guardar bundle modificado”.</p>':"");
+  status(ok+" asset(s) modificados de "+out.length+" archivo(s).",ok?"ok":"err");
+  alert(ok&&ok===out.length?"✔ Listo, se modificó":txt);
+}
+/* Guarda el bundle con el MISMO tamaño: parchea el archivo original en sitio */
+function patchInPlace(m){
+  const out=m.file.slice(),d=m.data,o=m.orig;let nb=0;
+  for(const k of m.blocks){
+    const diffs=[];for(let i=0;i<k.u;i++)if(d[k.uo+i]!==o[k.uo+i])diffs.push(i);
+    if(!diffs.length)continue;nb++;
+    const t=k.f&63,nd=d.subarray(k.uo,k.uo+k.u);
+    if(t===0){for(const i of diffs)out[k.co+i]=nd[i];continue}
+    if(t===2||t===3){
+      const comp=out.subarray(k.co,k.co+k.c),map=new Int32Array(k.u).fill(-1);lz4(comp,k.u,map);
+      let bad=0;
+      for(const i of diffs){if(map[i]<0)bad++;else comp[map[i]]=nd[i]}
+      if(!bad){const chk=lz4(comp,k.u);for(let i=0;i<k.u;i++)if(chk[i]!==nd[i]){bad++;break}}
+      if(bad)return{err:"Una parte modificada cae en datos que el compresor del bundle guarda como copia de texto anterior, y ahí no se puede cambiar sin alterar el tamaño."};
+      continue;
+    }
+    return{err:"Este bundle usa compresión LZMA: no se puede modificar sin recomprimirlo, y eso cambia su tamaño."};
+  }
+  return{out,nb};
+}
+/* LZ4 de alta compresión (mismo formato que LZ4HC de Unity) */
+function lz4hc(s){
+  const n=s.length,o=new Uint8Array(n+Math.ceil(n/255)+16),head=new Int32Array(1<<16).fill(-1),prev=new Int32Array(65536);
+  let w=0,an=0,ip=0,nx=0;
+  const hs=i=>Math.imul(s[i]|s[i+1]<<8|s[i+2]<<16|s[i+3]<<24,2654435761)>>>16;
+  const find=i=>{
+    while(nx<i){const h=hs(nx);prev[nx&65535]=head[h];head[h]=nx;nx++}
+    let c=head[hs(i)],bl=0,bo=0,d=4096;const lim=n-5-i;
+    while(c>=0&&i-c<65536&&d--){
+      if(s[c+bl]===s[i+bl]){let l=0;while(l<lim&&s[c+l]===s[i+l])l++;if(l>bl){bl=l;bo=i-c;if(l>=lim)break}}
+      const p=prev[c&65535];if(p>=c)break;c=p;
+    }
+    return [bl,bo];
+  };
+  const len=v=>{while(v>=255){o[w++]=255;v-=255}o[w++]=v};
+  const emit=(b,off,ml)=>{
+    const ll=b-an;o[w++]=Math.min(ll,15)<<4|(ml?Math.min(ml-4,15):0);
+    if(ll>=15)len(ll-15);o.set(s.subarray(an,b),w);w+=ll;
+    if(ml){o[w++]=off&255;o[w++]=off>>8;if(ml>=19)len(ml-19)}
+  };
+  while(ip<n-12){
+    let [l,off]=find(ip);if(l<4){ip++;continue}
+    while(ip+1<n-12){const [l2,o2]=find(ip+1);if(l2<=l)break;ip++;l=l2;off=o2}
+    emit(ip,off,l);ip+=l;an=ip;
+  }
+  emit(n,0,0);return o.slice(0,w);
+}
+/* Busca un bloque original (quizá desplazado) dentro de los datos nuevos, cerca de la posición esperada */
+function buscar(D,u,min,esp){
+  const n=u.length,max=D.length-n;if(!n||max<min)return -1;
+  const igual=p=>{if(p<min||p>max||D[p]!==u[0]||D[p+n-1]!==u[n-1]||D[p+(n>>1)]!==u[n>>1])return false;for(let i=0;i<n;i++)if(D[p+i]!==u[i])return false;return true};
+  if(igual(esp))return esp;
+  for(let d=1;d<=65536;d++){if(igual(esp+d))return esp+d;if(igual(esp-d))return esp-d}
+  return -1;
+}
+function buildBundle(m,fs,total,lz){
+  const te=new TextEncoder(),nodes=(fs||files).map(f=>({n:te.encode(f.name),f}));
+  const bf0=m.blocks.length?m.blocks[0].f:0,bf=lz?(bf0&~63)|1:bf0,t=bf&63,SZ=0x20000,parts=[],bl=[];
+  if(t===1){const c=lzmaEnc(m.data);parts.push(c);bl.push([m.data.length,c.length,bf])}
+  else{
+    const D=m.data,nuevo=(a,b)=>{for(let i=a;i<b;i+=SZ){
+      const u=D.subarray(i,Math.min(b,i+SZ));let c=t?lz4hc(u):u,f=bf;
+      if(c.length>=u.length){c=u;f=bf&~63}
+      parts.push(c);bl.push([u.length,c.length,f]);
+    }};
+    let cur=0,delta=0;
+    for(const k of m.orig&&m.file?m.blocks:[]){
+      const u=m.orig.subarray(k.uo,k.uo+k.u),p=buscar(D,u,cur,k.uo+delta);
+      if(p<0)continue;
+      nuevo(cur,p);parts.push(m.file.subarray(k.co,k.co+k.c));bl.push([k.u,k.c,k.f]);cur=p+k.u;delta=p-k.uo;
+    }
+    nuevo(cur,D.length);
+  }
+  let il=24+10*bl.length;nodes.forEach(x=>il+=21+x.n.length);
+  let info=new Uint8Array(il);const d=new DataView(info.buffer);let q=16;
+  d.setInt32(q,bl.length);q+=4;
+  for(const [u,c,f] of bl){d.setUint32(q,u);d.setUint32(q+4,c);d.setUint16(q+8,f);q+=10}
+  d.setInt32(q,nodes.length);q+=4;
+  for(const x of nodes){d.setBigInt64(q,BigInt(x.f.off));d.setBigInt64(q+8,BigInt(x.f.size));d.setUint32(q+16,x.f.flags);q+=20;info.set(x.n,q);q+=x.n.length+1}
+  const it=(m.fl&63)===2||(m.fl&63)===3?m.fl&63:0;if(it)info=lz4hc(info);
+  const body=new Uint8Array(parts.reduce((a,x)=>a+x.length,0));let bw=0;for(const x of parts){body.set(x,bw);bw+=x.length}
+  const alFinal=!!(m.fl&0x80),fl=0x40|(m.fl&0x200)|(alFinal?0x80:0)|it,uv=te.encode(m.uv),gen=te.encode(m.gen),hl=8+4+uv.length+1+gen.length+1+8+12;
+  const start=m.ver>=7?(hl+15)&~15:hl;let ds=alFinal?start:start+info.length;if(!alFinal&&(fl&0x200))ds=(ds+15)&~15;
+  const fin=ds+body.length+(alFinal?info.length:0),out=new Uint8Array(Math.max(total||0,fin)),h=new DataView(out.buffer);
+  out.set(te.encode("UnityFS"),0);let p=8;h.setUint32(p,m.ver);p+=4;out.set(uv,p);p+=uv.length+1;out.set(gen,p);p+=gen.length+1;
+  h.setBigInt64(p,BigInt(alFinal?fin:out.length));p+=8;h.setUint32(p,info.length);h.setUint32(p+4,il);h.setUint32(p+8,fl);
+  out.set(body,ds);if(alFinal)out.set(info,ds+body.length);else out.set(info,start);return out;
+}
+
+/* ---------- Compresores: LZ4 (bloque) y LZMA ---------- */
+function lz4c(s){
+  const n=s.length,o=[],ht=new Int32Array(1<<16).fill(-1);
+  const emit=(a,b,mo,ml)=>{
+    const ll=b-a;let t=Math.min(ll,15)<<4;if(ml>=0)t|=Math.min(ml-4,15);o.push(t);
+    if(ll>=15){let r=ll-15;while(r>=255){o.push(255);r-=255}o.push(r)}
+    for(let i=a;i<b;i++)o.push(s[i]);
+    if(ml>=0){o.push(mo&255,mo>>8);const m=ml-4;if(m>=15){let r=m-15;while(r>=255){o.push(255);r-=255}o.push(r)}}
+  };
+  let ip=0,an=0;
+  if(n>=13)while(ip<n-12){
+    const h=Math.imul(s[ip]|s[ip+1]<<8|s[ip+2]<<16|s[ip+3]<<24,2654435761)>>>16,ref=ht[h];ht[h]=ip;
+    if(ref>=0&&ip-ref<65536&&s[ref]===s[ip]&&s[ref+1]===s[ip+1]&&s[ref+2]===s[ip+2]&&s[ref+3]===s[ip+3]){
+      let ml=4;const lim=n-5;while(ip+ml<lim&&s[ref+ml]===s[ip+ml])ml++;
+      emit(an,ip,ip-ref,ml);ip+=ml;an=ip;
+    }else ip++;
+  }
+  emit(an,n,0,-1);
+  return Uint8Array.from(o);
+}
+function lzmaEnc(data){
+  const n=data.length,LC=3,DICT=1<<24,out=[];
+  let low=0,range=0xFFFFFFFF,cache=0,cs=1;
+  const sl=()=>{const lo=low>>>0;
+    if(lo<0xFF000000||low>=4294967296){const c=low>=4294967296?1:0;let t=cache;do{out.push((t+c)&255);t=255}while(--cs!==0);cache=lo>>>24}
+    cs++;low=(lo&0xFFFFFF)*256};
+  const bit=(P,i,b)=>{const p=P[i],bd=(range>>>11)*p;
+    if(b===0){range=bd;P[i]=p+((2048-p)>>5)}else{low+=bd;range=(range-bd)>>>0;P[i]=p-(p>>5)}
+    while(range<16777216){range=(range<<8)>>>0;sl()}};
+  const dir=(v,nb)=>{for(let i=nb-1;i>=0;i--){range>>>=1;if((v>>>i)&1)low+=range;while(range<16777216){range=(range<<8)>>>0;sl()}}};
+  const mk=k=>new Uint16Array(k).fill(1024);
+  const isM=mk(12<<4),isR=mk(12),lit=mk(0x300<<LC),pSlot=mk(4*64),pSpec=mk(128),aln=mk(16),lc=mk(2),lo8=mk(16*8),mi8=mk(16*8),hi8=mk(256);
+  const tree=(P,off,nb,sym)=>{let m=1;for(let i=nb-1;i>=0;i--){const b=(sym>>i)&1;bit(P,off+m,b);m=(m<<1)|b}};
+  const rtree=(P,off,nb,sym)=>{let m=1;for(let i=0;i<nb;i++){const b=sym&1;sym>>=1;bit(P,off+m,b);m=(m<<1)|b}};
+  const lenEnc=(l,ps)=>{
+    if(l<8){bit(lc,0,0);tree(lo8,ps*8,3,l)}
+    else if(l<16){bit(lc,0,1);bit(lc,1,0);tree(mi8,ps*8,3,l-8)}
+    else{bit(lc,0,1);bit(lc,1,1);tree(hi8,0,8,l-16)}};
+  const head=new Int32Array(1<<16).fill(-1),prv=new Int32Array(n+1);
+  const h3=i=>Math.imul(data[i]|data[i+1]<<8|data[i+2]<<16,2654435761)>>>16;
+  const ins=i=>{if(i+2<n){const h=h3(i);prv[i]=head[h];head[h]=i}};
+  let pos=0,state=0,rep0=0;
+  while(pos<n){
+    let bl=0,bd=0;
+    if(pos+2<n){
+      const mx=Math.min(273,n-pos);let c=head[h3(pos)],dp=32;
+      while(c>=0&&dp-->0&&pos-c<=DICT){
+        if(data[c+bl]===data[pos+bl]){let l=0;while(l<mx&&data[c+l]===data[pos+l])l++;if(l>bl){bl=l;bd=pos-c;if(l===mx)break}}
+        c=prv[c];
+      }
+    }
+    const ps=pos&3;
+    if(bl>=3&&!(bl===3&&bd>4096)){
+      bit(isM,(state<<4)+ps,1);bit(isR,state,0);lenEnc(bl-2,ps);
+      const d=bd-1,lps=Math.min(bl-2,3);let slot;
+      if(d<4)slot=d;else{const k=31-Math.clz32(d);slot=(k<<1)|((d>>>(k-1))&1)}
+      tree(pSlot,lps*64,6,slot);
+      if(slot>=4){const fb=(slot>>1)-1,b2=(2|(slot&1))<<fb,red=d-b2;
+        if(slot<14)rtree(pSpec,b2-slot-1,fb,red);else{dir(red>>>4,fb-4);rtree(aln,0,4,red&15)}}
+      state=state<7?7:10;rep0=d;
+      for(let k=0;k<bl;k++)ins(pos+k);
+      pos+=bl;
+    }else{
+      const prev=pos?data[pos-1]:0,base=0x300*(prev>>(8-LC));
+      bit(isM,(state<<4)+ps,0);let sym=data[pos]|0x100;
+      if(state<7){do{bit(lit,base+(sym>>8),(sym>>7)&1);sym<<=1}while(sym<0x10000)}
+      else{let mb=data[pos-rep0-1],of=0x100;do{mb<<=1;bit(lit,base+of+(mb&of)+(sym>>8),(sym>>7)&1);sym<<=1;of&=~(mb^sym)}while(sym<0x10000)}
+      state=state<4?0:state<10?state-3:state-6;
+      ins(pos);pos++;
+    }
+  }
+  for(let i=0;i<5;i++)sl();
+  const res=new Uint8Array(5+out.length);res[0]=93;res[1]=DICT&255;res[2]=(DICT>>8)&255;res[3]=(DICT>>16)&255;res[4]=(DICT>>>24)&255;
+  res.set(out,5);return res;
+}
+
+/* Arma el blob comprimido de un shader a partir de _programas (reemplazo por otro shader) */
+function decodeProg(p){
+  if(p.formato==="hex"){const h=String(p.datos).replace(/\s+/g,"");if(!/^([0-9a-fA-F]{2})*$/.test(h))throw new Error("hex inválido");return Uint8Array.from(h.match(/../g)||[],x=>parseInt(x,16))}
+  const st=String(p.datos),b=new Uint8Array(st.length);
+  for(let i=0;i<st.length;i++){const c=st.charCodeAt(i);if(c>255)throw new Error("caracteres fuera de Latin-1");b[i]=c}
+  return b;
+}
+function hasPlaceholder(x){
+  if(typeof x==="string")return /^<\d+ bytes>$/.test(x);
+  if(Array.isArray(x)){for(const y of x)if(hasPlaceholder(y))return true;return false}
+  if(x&&typeof x==="object"&&!(x instanceof Uint8Array)){for(const k in x)if(hasPlaceholder(x[k]))return true}
+  return false;
+}
+function buildShaderBlob(val){
+  const P=val._programas,O=val.offsets,C=val.compressedLengths,D=val.decompressedLengths;
+  if(![O,C,D].every(Array.isArray))return "el volcado no trae offsets / compressedLengths / decompressedLengths";
+  const nested=O.length>0&&Array.isArray(O[0]),rows=nested?O:O.map(x=>[x]),total=rows.reduce((t,r)=>t+r.length,0);
+  if(total!==P.length)return `el volcado tiene ${P.length} programas pero ${total} entradas en offsets`;
+  const set=(A,i,j,v)=>{if(nested)A[i][j]=v;else A[i]=v};
+  const parts=[];let n=0,off=0;
+  for(let i=0;i<rows.length;i++)for(let j=0;j<rows[i].length;j++){
+    let dec;try{dec=decodeProg(P[n])}catch(e){return `programa ${n}: ${e.message}`}
+    const comp=lz4c(dec);set(O,i,j,off);set(C,i,j,comp.length);set(D,i,j,dec.length);
+    parts.push(comp);off+=comp.length;n++;
+  }
+  const blob=new Uint8Array(off);let q=0;for(const c of parts){blob.set(c,q);q+=c.length}
+  val.compressedBlob=blob;return "";
+}
+
+/* Reconstruye el bundle cuando algún asset cambió de tamaño o se guarda en LZMA */
+let ultimoNf=null;
+/* Reabre el bundle recién armado y comprueba que cada archivo interno quedó idéntico */
+function verificar(o){
+  try{
+    const r=parseBundle(o);if(!r||r.files.length!==ultimoNf.length)return false;
+    return ultimoNf.every((n,i)=>{const d=r.files[i].data,b=n.bytes;if(d.length!==b.length||r.files[i].name!==n.name)return false;for(let k=0;k<b.length;k+=1)if(d[k]!==b[k])return false;return true});
+  }catch(e){return false}
+}
+function rebuildAll(lz){
+  const nf=[];let cur=0;
+  for(const f of files){
+    const a0=assets.find(a=>a.file===f.name),sf=a0&&a0.sf;let bytes=f.data;
+    if(sf&&sf.objs.some(o=>o.newData)){
+      const os=sf.objs.slice().sort((x,y)=>x.off-y.off),head=sf.u8.slice(0,sf.dataOff),hd=new DataView(head.buffer),ch=[];let c=0;
+      for(const o of os){
+        const d=o.newData||sf.u8.subarray(o.off,o.off+o.size);c=(c+7)&~7;
+        if(sf.ver>=22)hd.setBigUint64(o.bp,BigInt(c),sf.le);else hd.setUint32(o.bp,c,sf.le);hd.setUint32(o.sp,d.length,sf.le);ch.push([c,d]);c+=d.length;
+      }
+      bytes=new Uint8Array(sf.dataOff+c);bytes.set(head);ch.forEach(([p,d])=>bytes.set(d,sf.dataOff+p));
+      if(sf.ver>=22)new DataView(bytes.buffer).setBigUint64(24,BigInt(bytes.length));else new DataView(bytes.buffer).setUint32(4,bytes.length);
+    }
+    cur=(cur+15)&~15;nf.push({name:f.name,off:cur,size:bytes.length,flags:f.flags,bytes});cur+=bytes.length;
+  }
+  const nd=new Uint8Array(cur);nf.forEach(x=>{nd.set(x.bytes,x.off);x.data=x.bytes});
+  ultimoNf=nf;return buildBundle({...bmeta,data:nd},nf,bmeta.file.length,lz);
+}
+
+/* ---------- Interfaz ---------- */
+function visible(){
+  const q=$("q").value.toLowerCase(),t=$("tf").value;
+  let l=assets.filter(a=>(!t||a.cls===t)&&a.name.toLowerCase().includes(q));
+  if(sortK)l=l.slice().sort((a,b)=>(a[sortK]>b[sortK]?1:a[sortK]<b[sortK]?-1:0)*sortD);
+  return l;
+}
+function renderList(){
+  const l=visible();
+  $("rows").innerHTML=l.map(a=>`<tr class="row${a===cur?" sel":""}" data-i="${a.i}"><td title="${esc(a.name)}">${esc(a.name)||'<span style="color:var(--muted)">(sin nombre)</span>'}</td><td>${esc(a.cls)}</td><td class="n">${a.pid}</td><td class="n">${fmt(a.size)}</td></tr>`).join("");
+  $("cnt").textContent=l.length+" de "+assets.length;
+  $("emptyList").style.display=files.length?"none":"block";
+}
+function select(a){cur=a;renderList();renderView()}
+function renderView(){
+  const v=$("view"),m=$("meta");
+  if(!cur){m.textContent="Selecciona un asset de la lista.";v.innerHTML="";return}
+  const a=cur;
+  m.innerHTML=`<span class="nm">${esc(a.name||"(sin nombre)")}</span><span>${esc(a.cls)}</span><span>Path ID ${a.pid}</span><span>${fmt(a.size)}</span><span>${esc(a.file)}</span><button id="b1">Exportar</button><button id="b3">Importar asset</button>`;
+  $("b3").onclick=()=>{importTarget=a;if(IOS)nativo("imp");else $("impf").click()};
+  $("b1").onclick=async()=>{if(!a.sf.tt||!a.obj.type||!a.obj.type.nodes){const n=clean(a.name||"asset_"+a.pid)+"_"+a.pid+".dat";save(n,raw(a));status("Exportado "+n+" (sin type tree: datos binarios)","ok");return}const e=await exportAsset(a,true);if(e){save(e.name,e.data);status("Exportado "+e.name,"ok")}else status(a.cls==="Shader"?shaderWhy(a):"No se pudo exportar este asset.","err")};
+  if(!a.sf.tt||!a.obj.type||!a.obj.type.nodes){v.innerHTML='<div class="empty">Este archivo no incluye type tree (build sin información de tipos), así que no se puede leer su contenido. Usa “Exportar” para guardar sus bytes.</div>';return}
+  if(!a.v){try{a.v=readObj(a.sf,a.obj)}catch(e){v.innerHTML=`<div class="empty">No se pudo leer el asset: ${esc(e.message)}</div>`;return}}
+  v.innerHTML="";
+  if(tab==="pv"&&a.cls==="Texture2D"){
+    const t=decodeTex(a.v);
+    if(t.cv){const i=document.createElement("div");i.className="pager";i.style.cssText="color:var(--muted);font-size:13px;margin-bottom:8px";i.textContent=`${a.v.m_Width} × ${a.v.m_Height}, ${TF[a.v.m_TextureFormat]||"formato "+a.v.m_TextureFormat}`;v.append(i,t.cv);return}
+    v.innerHTML=`<div class="empty">${esc(t.err)}</div>`;return;
+  }
+  if(tab==="pv"&&a.cls==="Shader"){shaderView(a,v);return}
+  if(tab==="pv"&&a.cls==="TextAsset"){v.innerHTML=`<pre>${esc(String(a.v.m_Script||"").slice(0,300000))}</pre>`;return}
+  const s=dump(a);v.innerHTML=`<pre>${esc(s.length>400000?s.slice(0,400000)+"\n… (recortado)":s)}</pre>`;
+}
+
+async function load(file){
+  if(files.length&&/(__-?\d+.*\.(txt|bin)|_-?\d+(\s*\(\d+\))?\.dat|\.zip)$/i.test(file.name)){importTxt([file]);return}
+  status("Leyendo "+file.name+"…");await new Promise(r=>setTimeout(r,30));
+  try{
+    const u8=new Uint8Array(await file.arrayBuffer());
+    let info,b=parseBundle(u8);bmeta=b?b.meta:null;fname=file.name;modified=false;$("exMod").disabled=true;
+    if(b){files=b.files;info=b.info}else{files=[{name:file.name,size:u8.length,data:u8}];info={"Formato":"Archivo suelto"}}
+    assets=[];cur=null;let sfCount=0;const errs=[];
+    for(const f of files){
+      let sf=null;
+      try{sf=parseSF(f.data)}catch(e){errs.push(f.name+": "+e.message)}
+      if(!sf)continue;sfCount++;
+      for(const o of sf.objs){
+        let name="";
+        try{const v=readObj(sf,o,"m_Name");if(v&&v.m_Name!=null)name=String(v.m_Name)}catch(e){}
+        const cls=(o.type&&o.type.nodes&&o.type.nodes[0].type)||CN[o.cid]||"Clase "+o.cid;
+        if(cls==="Shader")name=nombreShader(sf,o)||name;
+        assets.push({i:assets.length,name,cls,pid:o.pid,size:o.size,sf,obj:o,file:f.name,v:null});
+      }
+      if(sf.uv&&!info["Unity"])info["Unity"]=sf.uv;
+    }
+    info["Assets"]=assets.length;
+    $("info").style.display="block";
+    $("info").innerHTML=`<span><b>Archivo</b>${esc(file.name)}</span>`+Object.entries(info).map(([k,v])=>`<span><b>${k}</b>${esc(v)}</span>`).join("");
+    const cl=[...new Set(assets.map(a=>a.cls))].sort();
+    $("tf").innerHTML='<option value="">Todos los tipos</option>'+cl.map(c=>`<option>${esc(c)}</option>`).join("");
+    $("q").value="";$("q").disabled=$("tf").disabled=!assets.length;
+    renderList();renderView();
+    if(assets.length)status(assets.length+" assets en "+sfCount+" archivo(s) serializado(s).","ok");
+    else status(errs[0]||"No se encontraron assets legibles. Usa “Archivos del bundle” para extraer el contenido crudo.","err");
+  }catch(e){console.error(e);status("No se pudo abrir: "+e.message+". Puede ser un formato antiguo (UnityWeb/UnityRaw) o estar cifrado.","err")}
+}
+
+/* ---------- Eventos ---------- */
+$("open").onclick=()=>{if(IOS)nativo("open");else $("file").click()};
+$("file").onchange=e=>{if(e.target.files[0])load(e.target.files[0]);e.target.value=""};
+$("q").oninput=renderList;$("tf").onchange=renderList;
+$("rows").onclick=e=>{const r=e.target.closest("tr.row");if(r)select(assets[+r.dataset.i])};
+document.querySelector("thead").onclick=e=>{const k=e.target.dataset.s;if(!k)return;sortD=sortK===k?-sortD:1;sortK=k;renderList()};
+document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));renderView()};
+$("impf").onchange=e=>{const t=importTarget;importTarget=null;if(e.target.files.length)importTxt([...e.target.files],t);e.target.value=""};
+const done=()=>{const t=$("status").textContent;status("✔ Listo: completado, archivo guardado. "+t,"ok");alert("✔ Listo\nCompletado: archivo guardado")};
+$("exMod").onclick=async()=>{
+  if(!bmeta){save("mod_"+fname,files[0].data);status("Guardado mod_"+fname+" ("+files[0].data.length+" bytes).","ok");done();return}
+  status(assets.some(a=>a.cls==="Shader")?"Comprimiendo en LZMA… puede tardar un momento":"Guardando con la compresión original…");await new Promise(r=>setTimeout(r,60));
+  try{
+    const sh=assets.some(a=>a.cls==="Shader"),r=sh||resized?{}:patchInPlace(bmeta);let o=r.out||rebuildAll(sh),n=bmeta.file.length,aviso="";
+    if(!r.out&&!verificar(o)){
+      if(sh){o=rebuildAll(false);aviso=" (LZMA no pasó la verificación, se usó LZ4HC)"}
+      if(!sh||!verificar(o)){status("No se guardó: el bundle armado no se pudo volver a abrir correctamente. Dime qué archivo importaste.","err");return}
+    }
+    save("mod_"+fname,o);
+    status("Guardado mod_"+fname+aviso+": "+o.length+" bytes"+(o.length===n?", el mismo tamaño que el original.":` (${o.length-n} más que el original: no cupo).`),o.length===n?"ok":"err");
+    if(o.length===n)done();else alert(`Guardado, pero pesa ${o.length-n} bytes más que el original.`);
+  }catch(e){status("No se pudo reconstruir: "+e.message,"err")}
+};
+let dc=0;
+addEventListener("dragenter",e=>{e.preventDefault();dc++;$("drop").style.display="flex"});
+addEventListener("dragleave",()=>{if(--dc<=0){dc=0;$("drop").style.display="none"}});
+addEventListener("dragover",e=>e.preventDefault());
+addEventListener("drop",e=>{e.preventDefault();dc=0;$("drop").style.display="none";if(e.dataTransfer.files[0])load(e.dataTransfer.files[0])});
+</script>
+</body>
+</html>
