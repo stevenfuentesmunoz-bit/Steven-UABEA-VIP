@@ -1,0 +1,23 @@
+name: Compilar IPA
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen generate
+      - name: Compilar sin firmar
+        run: |
+          xcodebuild -project UABEA.xcodeproj -scheme UABEA -configuration Release \
+            -sdk iphoneos -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+      - name: Crear IPA
+        run: |
+          mkdir Payload && cp -R build/Build/Products/Release-iphoneos/UABEA.app Payload/
+          zip -r UABEA.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UABEA-ipa
+          path: UABEA.ipa
